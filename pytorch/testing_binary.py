@@ -17,7 +17,7 @@ from graph_deepflow_function import DenseGraph_MAP_Binary_PytorchNative
 b=2**(int(3*random.uniform(0,1))+1)
 c=int(4*random.uniform(0,1))+3
 x=2**12
-x_graph = 64
+x_graph = 128
 epsilon = 10**-6
 verbosity = True
 
@@ -253,8 +253,8 @@ def test_no_data_graph(full_device,asserter):
             
     #ensure gradient wrt data terms are equivalent to just sigmoid
     print(11,"Checking correctness of gradient calculation for the smoothness terms")
-    print(oglj_np)
-    print(ogmj_np)
+    #print(oglj_np)
+    #print(ogmj_np)
     true_val = 0.0
     for estimate, name in zip([oglj_np, ogmj_np], ["LBP","MFE"]):
         for loc, val_df in enumerate(estimate.flatten()):
@@ -392,6 +392,9 @@ def test_no_smoothness(d,full_device,asserter):
             true_val[:,:,:,:,:-1,...] += data_wz * true_val_marg[:,:,:,:,:-1,...] * (1-true_val_marg[:,:,:,:,:-1,...]) * (1-2*true_val_marg[:,:,:,:,1:,...])
             true_val[:,:,:,:,1:,...] += data_wz * true_val_marg[:,:,:,:,1:,...] * (1-true_val_marg[:,:,:,:,1:,...]) * (1-2*true_val_marg[:,:,:,:,:-1,...])
     for estimate, name in zip([ot2_np, ot_np], ["LBP","MFE"]):
+        #print(name)
+        #print(estimate)
+        #print(true_val)
         for loc, (val_df, val_d) in enumerate(zip(estimate.flatten(),true_val.flatten())):
             if not (abs(val_df-val_d) < epsilon):
                 print(name +" predicted gradient ("+str(val_df)+") differs from expected gradient ("+str(val_d)+") at location " + str(loc))
@@ -401,6 +404,8 @@ def test_no_smoothness(d,full_device,asserter):
     
     #ensure MAP assigns 1 to positive terms
     print(13,"Check MAP correctness")
+    #print(oa)
+    #print(data_t)
     for val_df, val_d in zip(oa_np.flatten(),data_t.flatten()):
         if(val_d > epsilon and val_df < 1-epsilon):
             print("oa",val_df, val_d, epsilon)
@@ -669,85 +674,100 @@ class Test_Extreme(unittest.TestCase):
     def test_ano_data_graph(self):
         print("")
         test_no_data_graph("pytorch_cpu",self)
-        print("")
-        test_no_data_graph("pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_no_data_graph("pytorch_cuda",self)
         
     def test_ano_smoothness_graph(self):
         print("")
         test_no_smoothness_graph("pytorch_cpu",self)
-        print("")
-        test_no_smoothness_graph("pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_no_smoothness_graph("pytorch_cuda",self)
+            
     def test_no_smoothness_1D(self):
         print("")
         test_no_smoothness(1,"pytorch_cpu",self)
-        print("")
-        test_no_smoothness(1,"pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_no_smoothness(1,"pytorch_cuda",self)
         
     def test_no_smoothness_2D(self):
         print("")
         test_no_smoothness(2,"pytorch_cpu",self)
-        print("")
-        test_no_smoothness(2,"pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_no_smoothness(2,"pytorch_cuda",self)
 
     def test_no_smoothness_3D(self):
         print("")
         test_no_smoothness(3,"pytorch_cpu",self)
-        print("")
-        test_no_smoothness(3,"pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_no_smoothness(3,"pytorch_cuda",self)
         
     def test_no_data_1D(self):
         print("")
         test_no_data(1,"pytorch_cpu",self)
-        print("")
-        test_no_data(1,"pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_no_data(1,"pytorch_cuda",self)
         
     def test_no_data_2D(self):
         print("")
         test_no_data(2,"pytorch_cpu",self)
-        print("")
-        test_no_data(2,"pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_no_data(2,"pytorch_cuda",self)
 
     def test_no_data_3D(self):
         print("")
-        test_no_data(3,"pytorch_cpu",self)    
-        print("")
-        test_no_data(3,"pytorch_cuda",self)     
+        test_no_data(3,"pytorch_cpu",self)  
+        if torch.cuda.is_available():  
+            print("")
+            test_no_data(3,"pytorch_cuda",self)     
 
     def test_smoothness_1D(self):
         print("")
         test_smoothness_dom(1,"pytorch_cpu",self)
-        print("")
-        test_smoothness_dom(1,"pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_smoothness_dom(1,"pytorch_cuda",self)
 
     def test_smoothness_2D(self):
         print("")
         test_smoothness_dom(2,"pytorch_cpu",self)
-        print("")
-        test_smoothness_dom(2,"pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_smoothness_dom(2,"pytorch_cuda",self)
 
     def test_smoothness_3D(self):
         print("")
         test_smoothness_dom(3,"pytorch_cpu",self)
-        print("")
-        test_smoothness_dom(3,"pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_smoothness_dom(3,"pytorch_cuda",self)
         
     def test_star_nosmoothness_1D(self):
         print("")
         test_star_nosmoothness(1,"pytorch_cpu",self)
-        print("")
-        test_star_nosmoothness(1,"pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_star_nosmoothness(1,"pytorch_cuda",self)
     
     def test_star_nosmoothness_2D(self):
         print("")
         test_star_nosmoothness(2,"pytorch_cpu",self)
-        print("")
-        test_star_nosmoothness(2,"pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_star_nosmoothness(2,"pytorch_cuda",self)
         
     def test_star_nosmoothness_3D(self):
         print("")
         test_star_nosmoothness(3,"pytorch_cpu",self)
-        print("")
-        test_star_nosmoothness(3,"pytorch_cuda",self)
+        if torch.cuda.is_available():
+            print("")
+            test_star_nosmoothness(3,"pytorch_cuda",self)
         
 if __name__ == '__main__':
     unittest.main()

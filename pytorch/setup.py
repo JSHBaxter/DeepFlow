@@ -5,13 +5,12 @@ from setuptools import setup
 
 #note that this needs to run without build isolation to get this extension type to handle CUDA, unfortunately.
 #looking for fix now so build isolation can be used
-from torch.backends.cuda import is_built
 from torch.utils import cpp_extension
 
 #configuration 
 include_dirs = []
 define_macros = [("DEBUG_PRINT","false"),("DEBUG_ITER","false"),("DEBUG_ITER_EXTREME","false")]
-has_cuda = is_built() #tell if cuda versions should also be installed
+has_cuda = torch.cuda.is_available() #tell if cuda versions should also be installed
 
 t_list = ["binary","potts","hmf","dagmf"]
 alg_list = ["auglag","meanpass"]
