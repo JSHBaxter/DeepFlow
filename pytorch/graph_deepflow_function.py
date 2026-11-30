@@ -199,8 +199,8 @@ class DenseGraph_LBP_Binary_PytorchNative(torch.autograd.Function):
             
             #backprop back to edge messages
             grad_d += torch.sum(grad_mv1 * torch.unsqueeze(prod_me1,dim=-1) / torch.permute(me1,(0,1,3,2)),dim=-1)
-            grad_me0 = (prod_me0 / (me0 ** 2)) * torch.sum(grad_mv0 * mv0, dim=-1,keepdim=True) - grad_mv0 * mv0 / me0
-            grad_me1 = ed.unsqueeze(-1) * ((prod_me1 / (me1 ** 2)) * torch.sum(grad_mv1 * mv1, dim=-1, keepdim=True) - (grad_mv1 * mv1 / me1))
+            grad_me0 = (torch.unsqueeze(prod_me0,dim=-1) / (me0 ** 2)) * torch.sum(grad_mv0 * mv0, dim=-1,keepdim=True) - grad_mv0 * mv0 / me0
+            grad_me1 = ed.unsqueeze(-1) * ((torch.unsqueeze(prod_me1,dim=-1) / (me1 ** 2)) * torch.sum(grad_mv1 * mv1, dim=-1, keepdim=True) - (grad_mv1 * mv1 / me1))
             
             iter+=1
             if iter >= max_num_iters:
