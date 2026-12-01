@@ -521,8 +521,7 @@ class Binary_MAP1d(torch.autograd.Function):
             deepflow.binary_auglag_1d_gpu_forward(d,rx, output)
         else:
             deepflow.binary_auglag_1d_cpu_forward(d,rx, output)
-        # The native solver returns log(u); threshold u at 0.5 in log space.
-        return (output > log(0.5)).float()
+        return (output > 0.5).float()
             
     #For the optimisers, there is no well defined backwards
     @staticmethod
@@ -542,8 +541,7 @@ class Binary_MAP1dStar(torch.autograd.Function):
             deepflow.binary_auglag_1dstar_gpu_forward(d, rx, lx, output)
         else:
             deepflow.binary_auglag_1dstar_cpu_forward(d, rx, lx, output)
-        # The native solver returns log(u); threshold u at 0.5 in log space.
-        return (output > log(0.5)).float()
+        return (output > 0.5).float()
             
     #For the optimisers, there is no well defined backwards
     @staticmethod
@@ -563,8 +561,7 @@ class Binary_MAP2d(torch.autograd.Function):
             deepflow.binary_auglag_2d_gpu_forward(d,rx, ry, output)
         else:
             deepflow.binary_auglag_2d_cpu_forward(d,rx, ry, output)
-        # The native solver returns log(u); threshold u at 0.5 in log space.
-        return (output > log(0.5)).float()
+        return (output > 0.5).float()
             
     #For the optimisers, there is no well defined backwards
     @staticmethod
@@ -584,8 +581,7 @@ class Binary_MAP2dStar(torch.autograd.Function):
             deepflow.binary_auglag_2dstar_gpu_forward(d, rx, ry, lx, ly, output)
         else:
             deepflow.binary_auglag_2dstar_cpu_forward(d, rx, ry, lx, ly, output)
-        # The native solver returns log(u); threshold u at 0.5 in log space.
-        return (output > log(0.5)).float()
+        return (output > 0.5).float()
             
     #For the optimisers, there is no well defined backwards
     @staticmethod
@@ -605,8 +601,7 @@ class Binary_MAP3d(torch.autograd.Function):
             deepflow.binary_auglag_3d_gpu_forward(d, rx, ry, rz, output)
         else:
             deepflow.binary_auglag_3d_cpu_forward(d, rx, ry, rz, output)
-        # The native solver returns log(u); threshold u at 0.5 in log space.
-        return (output > log(0.5)).float()
+        return (output > 0.5).float()
         
     #For the optimisers, there is no well defind backwards
     @staticmethod
@@ -626,8 +621,7 @@ class Binary_MAP3dStar(torch.autograd.Function):
             deepflow.binary_auglag_3dstar_gpu_forward(d, rx, ry, rz, lx, ly, lz, output)
         else:
             deepflow.binary_auglag_3dstar_cpu_forward(d, rx, ry, rz, lx, ly, lz, output)
-        # The native solver returns log(u); threshold u at 0.5 in log space.
-        return (output > log(0.5)).float()
+        return (output > 0.5).float()
         
     #For the optimisers, there is no well defind backwards
     @staticmethod
